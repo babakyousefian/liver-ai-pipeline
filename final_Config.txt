@@ -1,0 +1,22 @@
+
+# 1) Stage A
+python tools/voting_and_refine.py --stage A
+
+# 2) Phase 0 (distill to .pth) — gap مثبت
+python tools/voting_and_refine.py --stage A-ckpt --epochs 40 --lr 5e-5
+
+# 3) Phase 5 (calibrated routing) — هدف 94%+
+python tools/voting_and_refine.py --stage phase5
+
+# 4) Phase 2/3/4 (اختیاری، برای مقایسه)
+python tools/voting_and_refine.py --stage phase2
+python tools/voting_and_refine.py --stage phase3
+python tools/voting_and_refine.py --stage phase4
+
+# 5) Stage C (انتخاب برنده از همه)
+python tools/voting_and_refine.py --stage C
+
+# 6) PDF
+python tools/voting_and_refine.py --stage pdf
+
+=======================================================================================

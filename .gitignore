@@ -16,7 +16,6 @@ wheels/
 MANIFEST
 .pytest_cache/
 .coverage
-htmlcov/
 .tox/
 .mypy_cache/
 .ruff_cache/
@@ -70,23 +69,15 @@ my_Data.backup/
 # ============================================================
 finalReports/
 packages/
-settings/
-tests/
 installers/
 logs/
 Output/
 assets/
-build/
-dist/
-htmlcov/
 test_report.pdf
 tree.txt
 update_GUI_data.txt
 windows_installer.iss
 windows_installer_update.iss
-requirements_gpu_RTX_2050.txt
-pyInstaller.txt
-tester.py
 gui_details.txt
 
 # ============================================================
@@ -95,6 +86,7 @@ gui_details.txt
 users_db.json
 stats.json
 settings.json
+settings/
 history/
 *.cache
 .cache.txt
@@ -114,9 +106,11 @@ desktop.ini
 *.bak
 *~
 
-
-# اضافه کن اگر نیست:
-Add-Content .gitignore "`n# Image Guard - don't ship raw references"
-Add-Content .gitignore "core/security/liver_reference/"
-Add-Content .gitignore "core/security/non_liver_reference/"
-Add-Content .gitignore "core/security/.cache/"
+# Image Guard - don't ship raw references
+core/security/liver_reference/
+core/security/non_liver_reference/
+core/security/.cache/
+core/security/**/*.jpg
+core/security/**/*.jpeg
+core/security/**/*.png
+core/security/**/*.bmp

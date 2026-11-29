@@ -84,6 +84,16 @@ except ImportError as e:
     run_convnext_vit_kd = None
     print(f"⚠️ ConvNeXt→ViT KD not available: {e}")
 
+try:
+    from src.pipeLine.KnowledgeDistillationEnsembleAlgorithms.mobilenetv2KDfromConvNext import (
+        run_menu_kd_convnext_to_mobilenetv2,
+    )
+    HAS_KD_MOBILENETV2 = True
+except ImportError as e:
+    HAS_KD_MOBILENETV2 = False
+    run_menu_kd_convnext_to_mobilenetv2 = None
+    print(f"⚠️ KD MobileNetV2 not available: {e}")
+
 # =====================================================
 # 🎵 MUSIC PLAYER
 # =====================================================
@@ -194,14 +204,15 @@ except ImportError as e:
     print(f"⚠️ ConvNeXt→AlexNet KD not available: {e}")
 
 try:
-    from src.pipeLine.KnowledgeDistillationEnsembleAlgorithms.kd_convnext_cnnlstm import (
-        run_kd_convnext_cnnlstm,
+    from src.pipeLine.KnowledgeDistillationEnsembleAlgorithms.convnextCNNLSTMkde import (
+        run_menu_kd_convnext_to_cnnlstm
     )
     HAS_KD_CNNLSTM = True
 except ImportError as e:
     HAS_KD_CNNLSTM = False
-    run_kd_convnext_cnnlstm = None
+    run_menu_kd_convnext_to_cnnlstm = None
     print(f"⚠️ KD CNNLSTM pipeline not available: {e}")
+
 
 # =====================================================
 # CONSTANTS
@@ -676,8 +687,19 @@ def show_menu():
     )
 
     table.add_row(
-        "11", "🎯 KD: ConvNeXt → CNNLSTM (3-stage, ALL classes)",
+        "11", "🎯 KD: ConvNeXt → CNNLSTM",
         "KD + Full FT (all classes) + Threshold Tuning + TTA32 + 24-page PDF",
+    )
+
+    table.add_row(
+        "12",
+        "📄 Regenerate CNNLSTM KD Reports",
+        "Rebuild PDF + plots + JSON from existing checkpoint (no retraining)"
+    )
+
+    table.add_row(
+        "13", "🎯 KD: ConvNeXt → MobileNetV2",
+        "CV5 + CI95(2000) + TTA32 + 24-page PDF + music",
     )
     console.print(table)
 
@@ -1157,7 +1179,7 @@ def action_run_kd_cnnlstm():
     if not HAS_KD_CNNLSTM:
         console.print(Panel.fit(
             "[bold red]❌ KD CNNLSTM pipeline not available![/bold red]\n"
-            "[yellow]Make sure kd_convnext_cnnlstm.py exists.[/yellow]",
+            "[yellow]Make sure convnextCNNLSTMkde.py exists.[/yellow]",
             border_style="red",
         ))
         return
@@ -1182,7 +1204,7 @@ def action_run_kd_cnnlstm():
 
     music_on = play_music()
     try:
-        result = run_kd_convnext_cnnlstm()
+        result = run_menu_kd_convnext_to_cnnlstm()
     finally:
         if music_on:
             stop_music()
@@ -1236,7 +1258,7 @@ def run_menu_loop():
         try:
             choice = Prompt.ask(
                 "\n[bold cyan]👉 Enter your choice[/bold cyan]",
-                choices=["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"],
+                choices=["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11" , "12" , "13"],
                 default="0",
             )
         except (KeyboardInterrupt, EOFError):
@@ -1322,11 +1344,31 @@ def run_menu_loop():
 
         elif choice == "11":
             try:
-                action_run_kd_cnnlstm()
+                run_menu_kd_convnext_to_cnnlstm()
             except Exception as e:
                 console.print(Panel.fit(f"[bold red]❌ Error:[/bold red] {e}", border_style="red"))
-                import traceback;
+                import traceback
                 traceback.print_exc()
+
+        elif choice == "12":
+            from src.pipeLine.KnowledgeDistillationEnsembleAlgorithms.convnextCNNLSTMkde import (
+                regenerate_kd_convnext_cnnlstm_report
+            )
+            regenerate_kd_convnext_cnnlstm_report()
+
+        elif choice == "13":
+            if not HAS_KD_MOBILENETV2:
+                console.print(Panel.fit(
+                    "[bold red]❌ KD MobileNetV2 not available![/bold red]",
+                    border_style="red",
+                ))
+            else:
+                try:
+                    run_menu_kd_convnext_to_mobilenetv2()
+                except Exception as e:
+                    console.print(Panel.fit(f"[bold red]❌ {e}[/bold red]", border_style="red"))
+                    import traceback
+                    traceback.print_exc()
 
         # ═══════════════════════════════════════════════════════════════
         # ✅ Pause once, then loop (menu will be re-rendered cleanly)

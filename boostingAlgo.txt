@@ -1,0 +1,17 @@
+# فقط AdaBoost
+python tools/boosting_pipeline.py --stage adaboost
+
+# فقط XGBoost
+python tools/boosting_pipeline.py --stage xgboost
+
+# Fusion روی AdaBoost
+python tools/boosting_pipeline.py --stage fusion_ada
+
+# Fusion روی XGBoost
+python tools/boosting_pipeline.py --stage fusion_xgb
+
+# Fine-tune نهایی + CV5 + CI95 + TTA32
+python tools/boosting_pipeline.py --stage final
+
+# همه
+python tools/boosting_pipeline.py --stage all
