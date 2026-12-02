@@ -1,0 +1,300 @@
+; ================================================================
+;  Liver AI Pipeline - Ultimate Inno Setup Installer
+;  Version: 6.1.0 (with hardware pre-check + success message)
+; ================================================================
+
+#define MyAppName "Liver AI-babak"
+#define MyAppVersion "6.1.0"
+#define MyAppPublisher "Babak Yousefian"
+#define MyAppURL "https://github.com/babakyousefian/babakyousefian/"
+#define MyAppExeName "LiverAI.exe"
+#define MyAppId "{{8F3A2B1C-4D5E-6F70-8A9B-C1D2E3F40516}"
+#define MyAppCopyright "Copyright (C) 2026 Babak Yousefian"
+
+#define InstallersDir "installers"
+#define AssetsDir "assets"
+
+[Setup]
+AppId={#MyAppId}
+AppName={#MyAppName}
+AppVersion={#MyAppVersion}
+AppVerName={#MyAppName} {#MyAppVersion}
+AppPublisher={#MyAppPublisher}
+AppPublisherURL={#MyAppURL}
+AppSupportURL={#MyAppURL}
+AppUpdatesURL={#MyAppURL}
+AppCopyright={#MyAppCopyright}
+
+DefaultDirName={autopf}\{#MyAppName}
+DefaultGroupName={#MyAppName}
+DisableProgramGroupPage=yes
+AllowNoIcons=yes
+UsePreviousAppDir=yes
+UsePreviousGroup=yes
+
+OutputDir=Output
+OutputBaseFilename=LiverAI_Setup_v{#MyAppVersion}
+SetupIconFile={#AssetsDir}\favicon.ico
+UninstallDisplayIcon={app}\{#MyAppExeName}
+UninstallDisplayName={#MyAppName}
+
+Compression=lzma2/fast
+SolidCompression=no
+LZMANumBlockThreads=1
+LZMAUseSeparateProcess=no
+
+WizardStyle=modern
+WizardSizePercent=120
+ShowLanguageDialog=auto
+DisableWelcomePage=no
+DisableReadyPage=no
+DisableFinishedPage=no
+DisableDirPage=no
+DisableReadyMemo=no
+
+PrivilegesRequired=admin
+PrivilegesRequiredOverridesAllowed=dialog
+
+MinVersion=6.1sp1
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+
+AllowUNCPath=no
+AllowRootDirectory=no
+CreateAppDir=yes
+CreateUninstallRegKey=yes
+Uninstallable=yes
+
+VersionInfoVersion={#MyAppVersion}
+VersionInfoCompany={#MyAppPublisher}
+VersionInfoDescription={#MyAppName} Installer
+VersionInfoProductName={#MyAppName}
+VersionInfoProductVersion={#MyAppVersion}
+VersionInfoCopyright={#MyAppCopyright}
+
+[Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[CustomMessages]
+english.AppDescription=AI-powered liver analysis tool
+english.FirstLaunchInfo=On first launch, the application may take 10-20 seconds to start. Please be patient.
+english.WelcomeTitle=Welcome to Liver AI-babak Setup
+english.WelcomeSubtitle=This wizard will guide you through the installation of Liver AI-babak, an AI-powered liver analysis tool.
+english.WelcomeInfo=The application uses a Knowledge Distillation Ensemble model (ResNet-50) to classify liver ultrasound images into 4 grades (NL, G1, G2, G3).
+english.LaunchApp=Launch Liver AI-babak
+english.InstallComplete=Installation complete!
+english.PythonTask=Install Python 3.13.2 (required for AI runtime)
+
+[Tasks]
+Name: "desktopicon";   Description: "{cm:CreateDesktopIcon}";   GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+Name: "startmenuicon"; Description: "Create a Start Menu shortcut"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checkedonce
+Name: "python";        Description: "{cm:PythonTask}"; GroupDescription: "Required Components:"; Flags: checkedonce
+
+[Files]
+Source: "dist\LiverAI\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#AssetsDir}\music3.mp3"; DestDir: "{tmp}"; DestName: "installer_music.mp3"; Flags: ignoreversion deleteafterinstall
+Source: "{#InstallersDir}\python-3.13.2-amd64.exe"; DestDir: "{tmp}"; DestName: "python_installer.exe"; Flags: ignoreversion deleteafterinstall; Tasks: python
+
+[InstallDelete]
+Type: files; Name: "{app}\*.pyc"
+
+[UninstallDelete]
+Type: filesandordirs; Name: "{app}\history"
+Type: filesandordirs; Name: "{app}\audit_logs"
+Type: files; Name: "{app}\users_db.json.enc"
+Type: files; Name: "{app}\users_db.plain.bak"
+Type: files; Name: "{app}\users_db.machine_id"
+Type: files; Name: "{app}\users_db.salt"
+Type: files; Name: "{app}\settings.json"
+Type: files; Name: "{app}\stats.json"
+Type: files; Name: "{app}\onboarding.json"
+Type: files; Name: "{app}\smart_suggestions.json"
+
+[Icons]
+Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\{#MyAppExeName}"; Comment: "{cm:AppDescription}"; Tasks: startmenuicon
+Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
+Name: "{group}\Visit Webpage"; Filename: "{#MyAppURL}"
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\{#MyAppExeName}"; Comment: "{cm:AppDescription}"; Tasks: desktopicon
+
+[Run]
+Filename: "{tmp}\python_installer.exe"; Parameters: "/quiet InstallAllUsers=1 PrependPath=1 Include_pip=1 Include_test=0"; StatusMsg: "Installing Python 3.13.2..."; Flags: waituntilterminated runhidden; Tasks: python
+Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchApp}"; Flags: nowait postinstall skipifsilent
+
+[UninstallRun]
+Filename: "{cmd}"; Parameters: "/C taskkill /F /IM {#MyAppExeName}"; Flags: runhidden; RunOnceId: "KillApp"
+
+[Registry]
+Root: HKLM; Subkey: "Software\{#MyAppPublisher}\{#MyAppName}"; ValueType: string; ValueName: "InstallPath"; ValueData: "{app}"; Flags: uninsdeletekey
+Root: HKLM; Subkey: "Software\{#MyAppPublisher}\{#MyAppName}"; ValueType: string; ValueName: "Version"; ValueData: "{#MyAppVersion}"; Flags: uninsdeletekey
+
+Root: HKCR; Subkey: ".dcm"; ValueType: string; ValueName: ""; ValueData: "LiverAI.DicomFile"; Flags: uninsdeletevalue
+Root: HKCR; Subkey: "LiverAI.DicomFile"; ValueType: string; ValueName: ""; ValueData: "DICOM Image"; Flags: uninsdeletekey
+Root: HKCR; Subkey: "LiverAI.DicomFile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExeName},0"
+Root: HKCR; Subkey: "LiverAI.DicomFile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
+
+
+; ================================================================
+;  HARDWARE PRE-CHECK — runs before installation
+; ================================================================
+[Code]
+const
+  MIN_CPU_CORES = 4;
+  MIN_RAM_GB    = 8;
+  MIN_DISK_GB   = 10;
+
+type
+  TMemoryStatusEx = record
+    dwLength: DWORD;
+    dwMemoryLoad: DWORD;
+    ullTotalPhys: Int64;
+    ullAvailPhys: Int64;
+    ullTotalPageFile: Int64;
+    ullAvailPageFile: Int64;
+    ullTotalVirtual: Int64;
+    ullAvailVirtual: Int64;
+    ullAvailExtendedVirtual: Int64;
+  end;
+
+function GlobalMemoryStatusEx(var lpBuffer: TMemoryStatusEx): BOOL;
+  external 'GlobalMemoryStatusEx@kernel32.dll stdcall';
+
+function GetActiveProcessorCount(GroupNumber: WORD): DWORD;
+  external 'GetActiveProcessorCount@kernel32.dll stdcall';
+
+
+// Returns the number of CPU cores, or -1 on failure.
+function GetCpuCores(): Integer;
+var
+  Count: DWORD;
+begin
+  Result := -1;
+  Count := GetActiveProcessorCount($FFFF);
+  if Count > 0 then
+    Result := Integer(Count);
+end;
+
+// Returns total RAM in GB (rounded down), or -1 on failure.
+function GetTotalRamGB(): Integer;
+var
+  MemStatus: TMemoryStatusEx;
+  TotalGB: Int64;
+begin
+  Result := -1;
+  MemStatus.dwLength := SizeOf(MemStatus);
+  if GlobalMemoryStatusEx(MemStatus) then
+  begin
+    TotalGB := MemStatus.ullTotalPhys div (1024 * 1024 * 1024);
+    Result := Integer(TotalGB);
+  end;
+end;
+
+// Returns free disk space on the drive where the app will be installed, in GB.
+function GetFreeDiskGB(): Integer;
+var
+  FreeBytes, TotalBytes: Int64;
+  Drive: String;
+begin
+  Result := -1;
+  Drive := ExpandConstant('{sd}') + '\';
+  if GetSpaceOnDisk64(Drive, FreeBytes, TotalBytes) then
+    Result := Integer(FreeBytes div (1024 * 1024 * 1024))
+  else
+    Result := -1;
+end;
+
+// Try to detect NVIDIA GPU via nvidia-smi. Returns True if present.
+function HasNvidiaGpu(): Boolean;
+var
+  ExecCode: Integer;
+begin
+  Result := False;
+  Exec('cmd.exe', '/C nvidia-smi --query-gpu=name --format=csv,noheader',
+       '', SW_HIDE, ewWaitUntilTerminated, ExecCode);
+  if ExecCode = 0 then
+    Result := True;
+end;
+
+
+// ============================================================
+// Main hardware check - runs before installation starts.
+// Aborts if CPU, RAM, or Disk below minimum.
+// Shows a success message if all checks pass.
+// ============================================================
+function InitializeSetup(): Boolean;
+var
+  CpuCores, RamGB, DiskGB: Integer;
+  FailMsg: String;
+  HasGpu: Boolean;
+  SuccessMsg: String;
+  GPUStatus: String;
+  NL: String;
+begin
+  Result := False;
+  NL := #13#10;
+  FailMsg := '';
+
+  // --- CPU check ---
+  CpuCores := GetCpuCores();
+  if (CpuCores > 0) and (CpuCores < MIN_CPU_CORES) then
+    FailMsg := FailMsg + '• CPU: at least ' + IntToStr(MIN_CPU_CORES) +
+      ' cores required (found: ' + IntToStr(CpuCores) + ')' + NL;
+
+  // --- RAM check ---
+  RamGB := GetTotalRamGB();
+  if (RamGB > 0) and (RamGB < MIN_RAM_GB) then
+    FailMsg := FailMsg + '• RAM: at least ' + IntToStr(MIN_RAM_GB) +
+      ' GB required (found: ' + IntToStr(RamGB) + ' GB)' + NL;
+
+  // --- Disk check ---
+  DiskGB := GetFreeDiskGB();
+  if (DiskGB >= 0) and (DiskGB < MIN_DISK_GB) then
+    FailMsg := FailMsg + '• Disk: at least ' + IntToStr(MIN_DISK_GB) +
+      ' GB free required (found: ' + IntToStr(DiskGB) + ' GB)' + NL;
+
+  // --- If any hard minimum failed, abort installation ---
+  if FailMsg <> '' then
+  begin
+    MsgBox(
+      'Hardware Requirements Not Met' + NL + NL +
+      'Your system does not meet the minimum hardware ' +
+      'requirements for this application.' + NL + NL +
+      FailMsg + NL +
+      'Installation has been aborted.' + NL +
+      'Please upgrade your hardware and run this installer again.',
+      mbCriticalError, MB_OK
+    );
+    Result := False;
+    Exit;
+  end;
+
+  // --- GPU check (info only, do NOT abort) ---
+  HasGpu := HasNvidiaGpu();
+  if HasGpu then
+    GPUStatus := 'Yes'
+  else
+    GPUStatus := 'No';
+
+  // --- Build success message ---
+  SuccessMsg :=
+    'Hardware Check Passed' + NL + NL +
+    'Your system meets all requirements:' + NL + NL +
+    '• CPU cores: ' + IntToStr(CpuCores) + NL +
+    '• RAM: ' + IntToStr(RamGB) + ' GB' + NL +
+    '• Free disk: ' + IntToStr(DiskGB) + ' GB' + NL +
+    '• NVIDIA GPU: ' + GPUStatus + NL + NL;
+
+  if not HasGpu then
+    SuccessMsg := SuccessMsg +
+      'Note: No NVIDIA GPU detected. The application will run on CPU, ' +
+      'but advanced features (LIME, SHAP, Grad-CAM) will be slower.' +
+      NL + NL;
+
+  SuccessMsg := SuccessMsg + 'Installation will proceed.';
+
+  // --- Show success message ---
+  MsgBox(SuccessMsg, mbInformation, MB_OK);
+
+  // --- All hard requirements passed ---
+  Result := True;
+end;
+

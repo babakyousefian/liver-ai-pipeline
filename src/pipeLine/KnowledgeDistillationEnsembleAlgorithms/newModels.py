@@ -4251,8 +4251,8 @@ def run_kd_densenet_vs_vgg16() -> Dict[str, Any]:
 # ================================================================
 # ✅ Internal Menu
 # ================================================================
-# This menu is displayed ONLY when user selects option 4 in main.py
-# (via main.py → handle_kd_new_models() → run_new_models_pipeline()).
+# This menu is displayed ONLY when user selects option 4 in postProcessingAlgorithms.py
+# (via postProcessingAlgorithms.py → handle_kd_new_models() → run_new_models_pipeline()).
 # ================================================================
 
 def print_internal_menu():
@@ -4356,7 +4356,7 @@ def run_new_models_pipeline():
     """
     Entry point for the KD "New Models" sub-pipeline.
 
-    Called from main.py when user selects option 4:
+    Called from postProcessingAlgorithms.py when user selects option 4:
         KD Ensemble new Models
 
     Displays internal menu (0-3) in a loop until user exits.
@@ -4503,7 +4503,7 @@ if HAS_TYPER:
 
     @app.command(name="menu")
     def cli_menu():
-        """Interactive menu (same as option 4 in main.py)."""
+        """Interactive menu (same as option 4 in postProcessingAlgorithms.py)."""
         run_new_models_pipeline()
 
     @app.command(name="alexnet")

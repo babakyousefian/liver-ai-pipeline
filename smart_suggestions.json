@@ -52,6 +52,17 @@
                 "settings_hint"
             ],
             "last_seen": "2026-11-07T07:13:57.005146"
+        },
+        "bobbb": {
+            "shown": [
+                "pdf_ready",
+                "history_hint",
+                "idle_help"
+            ],
+            "ignored": [
+                "idle_help"
+            ],
+            "last_seen": "2026-12-02T09:45:51.785483"
         }
     }
 }

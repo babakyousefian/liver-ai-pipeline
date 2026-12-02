@@ -491,7 +491,7 @@ def action_find_best_model():
         console.print(Panel.fit(
             f"[bold red]❌ bestModels directory not found:[/bold red]\n"
             f"[yellow]{BEST_MODELS_DIR}[/yellow]\n\n"
-            f"[dim]Run option 10 in main.py first to generate it.[/dim]",
+            f"[dim]Run option 10 in postProcessingAlgorithms.py first to generate it.[/dim]",
             border_style="red",
         ))
         return

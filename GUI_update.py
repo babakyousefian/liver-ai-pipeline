@@ -1,4 +1,4 @@
-# GUI.py
+# GUI_update.py
 # -*- coding: utf-8 -*-
 
 """
@@ -296,8 +296,8 @@ else:
     BUNDLE_ROOT = PROJECT_ROOT
 
 FINAL_MODEL_PATH = os.path.join(
-    BUNDLE_ROOT, "finalReports", "selfSupervisedLearning", "final_models",
-    "final_model.pth",
+    BUNDLE_ROOT, "finalReports", "bestModels", "bestKDEnsembles",
+    "NLMergeDeployable", "nlmerge_deployable_exact.pth",
 )
 
 USERS_DB_PATH = os.path.join(PROJECT_ROOT, "users_db.json")
@@ -13023,18 +13023,13 @@ class ModelLoader:
             raise RuntimeError("PyTorch not available")
         if not os.path.exists(FINAL_MODEL_PATH):
             raise FileNotFoundError(f"Model not found: {FINAL_MODEL_PATH}")
-        from src.models.resnet.resnet50 import create_resnet50
+        from core.inference.nlmerge_inference import NLMergeModel
         cls._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        model = create_resnet50(num_classes=4, pretrained=False, verbose=False)
-        ckpt = torch.load(FINAL_MODEL_PATH, map_location=cls._device, weights_only=False)
-        if "model_state_dict" in ckpt:
-            state = ckpt["model_state_dict"]
-        else:
-            state = ckpt
-        model.load_state_dict(state, strict=False)
+        model = NLMergeModel(FINAL_MODEL_PATH, device=str(cls._device))
         model = model.to(cls._device)
         model.eval()
         cls._model = model
+        print(f"✅ NLMergeModel loaded on {cls._device}")
 
 
 # ================================================================
@@ -13065,18 +13060,8 @@ def generate_gradcam(
     layer_name: str = None,
 ):
     """
-    تولید Grad-CAM heatmap.
-
-    Args:
-        model: مدل ResNet (باید last conv layer داشته باشه)
-        img_tensor: تنسور تصویر (1, 3, 224, 224)
-        target_class: کلاسی که heatmap براش ساخته می‌شه
-        device: دستگاه (اگه None، از img_tensor.device)
-        layer_name: نام لایه (اگه None، خودکار پیدا می‌شه)
-
-    Returns:
-        heatmap: numpy array (H, W) با مقادیر 0-255
-        یا None اگه خطا داد
+    Grad-CAM works with ResNet50 (hooks last Conv2d) and NLMergeModel
+    (hooks convnext.features[-1], but forward runs the FULL ensemble).
     """
     try:
         if not HAS_TORCH:
@@ -13090,19 +13075,22 @@ def generate_gradcam(
 
         model.eval()
         img_tensor = img_tensor.to(device)
+        # ✅ Ensure gradients flow for Grad-CAM
+        img_tensor.requires_grad_(True)
 
-        # ✅ پیدا کردن آخرین لایه‌ی conv
+        # ✅ Choose which sub-module to hook
+        hook_model = model.convnext if hasattr(model, "convnext") else model
+
+        # ✅ Find target layer
         target_layer = None
         if layer_name:
-            # اگه اسم لایه داده شده، از getattr استفاده کن
             parts = layer_name.split(".")
-            target_layer = model
+            target_layer = hook_model
             for p in parts:
                 target_layer = getattr(target_layer, p)
         else:
-            # ✅ جستجوی خودکار: آخرین Conv2d
             last_conv = None
-            for name, module in model.named_modules():
+            for name, module in hook_model.named_modules():
                 if isinstance(module, torch.nn.Conv2d):
                     last_conv = module
             target_layer = last_conv
@@ -13111,7 +13099,6 @@ def generate_gradcam(
             print("⚠️ Grad-CAM: no conv layer found")
             return None
 
-        # ✅ hookها
         activations = {}
         gradients = {}
 
@@ -13125,33 +13112,25 @@ def generate_gradcam(
         h_bwd = target_layer.register_full_backward_hook(backward_hook)
 
         try:
-            # ✅ forward
             model.zero_grad()
             output = model(img_tensor)
 
-            # ✅ کلاس هدف
             if target_class < 0 or target_class >= output.shape[1]:
                 target_class = int(output.argmax(dim=1).item())
 
-            # ✅ score برای کلاس هدف
             score = output[0, target_class]
             score.backward(retain_graph=False)
 
-            # ✅ محاسبه‌ی Grad-CAM
             if "value" not in gradients or "value" not in activations:
                 return None
 
-            grads = gradients["value"]  # (1, C, H, W)
-            acts = activations["value"]  # (1, C, H, W)
+            grads = gradients["value"]
+            acts = activations["value"]
 
-            # ✅ weight = mean of gradients (per channel)
-            weights = grads.mean(dim=(2, 3), keepdim=True)  # (1, C, 1, 1)
+            weights = grads.mean(dim=(2, 3), keepdim=True)
+            cam = (weights * acts).sum(dim=1, keepdim=True)
+            cam = F.relu(cam)
 
-            # ✅ cam = sum(weights * activations)
-            cam = (weights * acts).sum(dim=1, keepdim=True)  # (1, 1, H, W)
-            cam = F.relu(cam)  # فقط مقادیر مثبت
-
-            # ✅ نرمالایز به 0-1
             cam_min = cam.min()
             cam_max = cam.max()
             if (cam_max - cam_min).item() < 1e-6:
@@ -13159,13 +13138,11 @@ def generate_gradcam(
             else:
                 cam = (cam - cam_min) / (cam_max - cam_min)
 
-            # ✅ resize به 224x224 (اندازه‌ی ورودی)
             cam = F.interpolate(
                 cam, size=(img_tensor.shape[2], img_tensor.shape[3]),
                 mode="bilinear", align_corners=False,
             )
 
-            # ✅ به numpy
             heatmap = cam[0, 0].cpu().numpy()
             heatmap = (heatmap * 255).astype(np.uint8)
             return heatmap
@@ -18165,38 +18142,40 @@ class ProcessThread(QThread):
 
     def run(self):
         try:
+            from PIL import Image
+
             model, device = ModelLoader.get_model()
-            img_tensor = preprocess_image(self.image_path, input_size=224)
-            img_tensor = img_tensor.to(device)
 
-            with torch.no_grad():
-                logits = model(img_tensor)
-                probs = F.softmax(logits.float(), dim=1)
-                conf, pred = probs.max(dim=1)
-                all_probs = {
-                    i: float(probs[0, i].item())
-                    for i in range(probs.shape[1])
-                }
+            # NLMerge: load PIL, let model handle transform + forward + merge
+            pil = Image.open(self.image_path).convert("RGB")
+            pred, probs = model.predict(pil)
 
-            # ✅ Grad-CAM (بعد از inference)
+            confidence = float(probs[pred])
+            all_probs = {i: float(probs[i]) for i in range(len(probs))}
+
+            # Grad-CAM: we need the tensor, so use model.transform
+            img_tensor = model.transform(pil).unsqueeze(0).to(device)
+
             heatmap = None
             try:
                 heatmap = generate_gradcam(
                     model=model,
                     img_tensor=img_tensor,
-                    target_class=int(pred.item()),
+                    target_class=int(pred),
                     device=device,
                 )
             except Exception as e:
                 print(f"⚠️ Grad-CAM generation failed: {e}")
 
             self.result_ready.emit(
-                int(pred.item()),
-                float(conf.item()),
+                int(pred),
+                float(confidence),
                 all_probs,
                 heatmap,
             )
         except Exception as e:
+            import traceback
+            traceback.print_exc()
             self.error.emit(str(e))
 
 

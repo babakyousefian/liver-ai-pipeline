@@ -4398,5 +4398,221 @@
     "details": {},
     "timestamp": "2026-11-07T11:31:36.905623",
     "id": "4c0b79e3-0e54-41cf-8619-19a82eabd2fc"
+  },
+  {
+    "action": "app_start",
+    "category": "SYSTEM",
+    "level": "INFO",
+    "user": "",
+    "session_id": "",
+    "details": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.2"
+    },
+    "timestamp": "2026-12-02T08:11:14.060310",
+    "id": "7de78c65-1495-48bd-9e93-8cf848767692"
+  },
+  {
+    "action": "login_success",
+    "category": "AUTH",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "26e68ad2-928d-4422-a2fe-5fc58ead589b",
+    "details": {
+      "method": "password"
+    },
+    "timestamp": "2026-12-02T08:14:28.898617",
+    "id": "a5b90f70-c5b9-4772-a9fc-14ea01234ee2"
+  },
+  {
+    "action": "inference_completed",
+    "category": "DATA",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "26e68ad2-928d-4422-a2fe-5fc58ead589b",
+    "details": {
+      "grid": 3,
+      "confidence": 0.9344,
+      "image": "liver_clean_24056_1796228080865.png"
+    },
+    "timestamp": "2026-12-02T08:15:10.557734",
+    "id": "3544c81d-e356-4d33-8def-fb6c0f436e76"
+  },
+  {
+    "action": "inference_completed",
+    "category": "DATA",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "26e68ad2-928d-4422-a2fe-5fc58ead589b",
+    "details": {
+      "grid": 0,
+      "confidence": 0.8854,
+      "image": "liver_clean_24056_1796228146623.png"
+    },
+    "timestamp": "2026-12-02T08:15:52.076907",
+    "id": "16444050-6d74-485b-a2f0-7373030fa39d"
+  },
+  {
+    "action": "app_close",
+    "category": "SYSTEM",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "26e68ad2-928d-4422-a2fe-5fc58ead589b",
+    "details": {},
+    "timestamp": "2026-12-02T08:15:57.745324",
+    "id": "28a22256-35fd-4ee9-9e64-2e2fcc398159"
+  },
+  {
+    "action": "app_start",
+    "category": "SYSTEM",
+    "level": "INFO",
+    "user": "",
+    "session_id": "",
+    "details": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.2"
+    },
+    "timestamp": "2026-12-02T08:23:55.466786",
+    "id": "44ebdf7c-54e5-4eef-93bf-0aa4fa324cd2"
+  },
+  {
+    "action": "app_close",
+    "category": "SYSTEM",
+    "level": "INFO",
+    "user": "",
+    "session_id": "",
+    "details": {},
+    "timestamp": "2026-12-02T08:24:52.637296",
+    "id": "af6d3034-389a-4260-a5b7-52d728615ddb"
+  },
+  {
+    "action": "app_start",
+    "category": "SYSTEM",
+    "level": "INFO",
+    "user": "",
+    "session_id": "",
+    "details": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.2"
+    },
+    "timestamp": "2026-12-02T09:42:43.591764",
+    "id": "f620c28c-e310-4114-b097-4003ca8bbddd"
+  },
+  {
+    "action": "login_success",
+    "category": "AUTH",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "f4d4c6fb-333e-4bd0-90e5-6a465110b223",
+    "details": {
+      "method": "password"
+    },
+    "timestamp": "2026-12-02T09:43:11.796411",
+    "id": "4264dc80-7e3a-4f2e-97b7-267aabaf7e42"
+  },
+  {
+    "action": "session_locked",
+    "category": "AUTH",
+    "level": "WARNING",
+    "user": "bobbb",
+    "session_id": "f4d4c6fb-333e-4bd0-90e5-6a465110b223",
+    "details": {},
+    "timestamp": "2026-12-02T09:43:29.635587",
+    "id": "a43bff65-fbad-4241-aec5-523385d6945f"
+  },
+  {
+    "action": "session_unlocked",
+    "category": "AUTH",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "f4d4c6fb-333e-4bd0-90e5-6a465110b223",
+    "details": {},
+    "timestamp": "2026-12-02T09:43:35.653224",
+    "id": "4e59e9b1-c148-4984-8e4f-49fb6539d41f"
+  },
+  {
+    "action": "settings_changed",
+    "category": "SETTINGS",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "f4d4c6fb-333e-4bd0-90e5-6a465110b223",
+    "details": {
+      "lang": "India",
+      "theme": "theme_solarized_dark"
+    },
+    "timestamp": "2026-12-02T09:44:15.238486",
+    "id": "d933cb18-37d5-46fa-800f-93e6c5c4813b"
+  },
+  {
+    "action": "settings_changed",
+    "category": "SETTINGS",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "f4d4c6fb-333e-4bd0-90e5-6a465110b223",
+    "details": {
+      "lang": "USA",
+      "theme": "theme_dark_forest"
+    },
+    "timestamp": "2026-12-02T09:44:29.843345",
+    "id": "c668ad23-ffc6-4f90-98b6-ee68e4bd1d72"
+  },
+  {
+    "action": "inference_completed",
+    "category": "DATA",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "f4d4c6fb-333e-4bd0-90e5-6a465110b223",
+    "details": {
+      "grid": 1,
+      "confidence": 0.6123,
+      "image": "liver_clean_18252_1796233558326.png"
+    },
+    "timestamp": "2026-12-02T09:46:02.456185",
+    "id": "143b9a24-7116-4aa2-9442-1c9d18c845eb"
+  },
+  {
+    "action": "pdf_exported",
+    "category": "EXPORT",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "f4d4c6fb-333e-4bd0-90e5-6a465110b223",
+    "details": {
+      "path": "C:/Users/liana/Desktop/liver_ai_report_20261202_094629.pdf"
+    },
+    "timestamp": "2026-12-02T09:46:31.735408",
+    "id": "491a53c9-b293-4d5f-8194-bfaaf63e49fe"
+  },
+  {
+    "action": "app_close",
+    "category": "SYSTEM",
+    "level": "INFO",
+    "user": "bobbb",
+    "session_id": "f4d4c6fb-333e-4bd0-90e5-6a465110b223",
+    "details": {},
+    "timestamp": "2026-12-02T09:46:41.167493",
+    "id": "f79c7dc3-459e-48c8-a660-c98bfe0727bc"
+  },
+  {
+    "action": "app_start",
+    "category": "SYSTEM",
+    "level": "INFO",
+    "user": "",
+    "session_id": "",
+    "details": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.2"
+    },
+    "timestamp": "2026-12-02T11:52:49.536933",
+    "id": "4819a459-8ec7-4efd-a701-9ab8acaf9cb2"
+  },
+  {
+    "action": "app_close",
+    "category": "SYSTEM",
+    "level": "INFO",
+    "user": "",
+    "session_id": "",
+    "details": {},
+    "timestamp": "2026-12-02T11:53:35.176394",
+    "id": "dc817689-9d49-4072-a046-98bd8be9628d"
   }
 ]

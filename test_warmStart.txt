@@ -1,0 +1,14 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+(.venv) PS C:\Users\liana\Documents\pythonProjects\FinalTasks> python .\tools\test_warmstart.py
+missing: 267
+unexpected: 320
+  first missing: ['net.conv1.weight', 'net.bn1.weight', 'net.bn1.bias', 'net.bn1.running_mean', 'net.bn1.running_var']
+unexpected: ['conv1.weight', 'bn1.weight', 'bn1.bias', 'bn1.running_mean', 'bn1.running_var']
+forward output shape: torch.Size([4, 4])
+output: [[-0.3412212  12.788847   12.4521     12.050562  ]
+ [-0.59877384 12.545365   12.320301   11.968446  ]
+ [-0.490732   12.485323   12.346491   12.22257   ]
+ [-0.24547876 12.64245    12.497021   12.272948  ]]
+(.venv) PS C:\Users\liana\Documents\pythonProjects\FinalTasks>

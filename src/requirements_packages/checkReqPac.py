@@ -859,7 +859,7 @@ def save_json(results: CheckResults, path: str):
 
 
 # ================================================================
-# ✅ MAIN — run_check_requirements (called from main.py)
+# ✅ MAIN — run_check_requirements (called from postProcessingAlgorithms.py)
 # ================================================================
 
 def run_check_requirements(
@@ -872,7 +872,7 @@ def run_check_requirements(
     speed: float = 0.7,
 ) -> Dict:
     """
-    Main entry — called from main.py.
+    Main entry — called from postProcessingAlgorithms.py.
 
     Steps:
         1. Parse requirements file

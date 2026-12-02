@@ -2673,7 +2673,7 @@ def generate_kdfinal_pdf(
 # ================================================================
 # ✅ NEW: Regenerate PDF from existing artifacts (no retraining)
 # ================================================================
-# This is used by main.py option 7: it reads the already-saved
+# This is used by postProcessingAlgorithms.py option 7: it reads the already-saved
 # kd_metrics.json + all plots from KDFinal/ and rebuilds the
 # 24-page PDF in a few seconds.
 # ================================================================
